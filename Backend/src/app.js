@@ -1,12 +1,18 @@
-import express from "express";
-import userRoutes from "./routes/userRoutes.js";
+import express from 'express';
+import dotenv from 'dotenv';
+import userRoutes from './routes/userRoutes.js';
+import { errorHandler } from './middlewares/errorMiddleware.js';
+
+dotenv.config();
 
 const app = express();
-
-// Middleware
 app.use(express.json());
 
-// Routes
-app.use("/api/users", userRoutes);
+// api routes
+app.use('/api/v1', userRoutes);
+// app.use('/api/v1/secure', auth, secureRoutes)
+
+// error handler (must be last)
+app.use(errorHandler);
 
 export default app;
