@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { validate } from '../middlewares/validate.js';
-import { register, login } from '../controllers/userController.js';
+import { register, login, logout, getProfile, updateProfile    } from '../controllers/userController.js';
+import { authMiddleware } from '../middlewares/authMiddleware.js';
 
 const router = Router();
 
@@ -19,5 +20,8 @@ const loginSchema = z.object({
 
 router.post('/auth/register', validate(registerSchema), register);
 router.post('/auth/login', validate(loginSchema), login);
+router.post('/logout', authMiddleware, logout); // user must be logged in
+router.get('/profile', authMiddleware, getProfile);
+router.put('/update_profile', authMiddleware, updateProfile);
 
 export default router;
